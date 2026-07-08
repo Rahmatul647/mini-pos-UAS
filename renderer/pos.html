@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kasir - Toko Berkah Jaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="topbar">
+      <div class="brand">Toko Berkah Jaya <small>Mini POS</small></div>
+      <nav>
+        <a href="pos.html" class="active">Kasir</a>
+        <a href="customers.html">Member</a>
+        <a href="reports.html">Laporan</a>
+      </nav>
+      <div class="who" id="whoami"></div>
+    </div>
+
+    <div class="layout">
+      <div class="main-panel">
+        <div class="tabs" id="tabs"></div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+
+      <div class="side-panel">
+        <div class="receipt">
+          <div class="receipt-head">
+            <div class="store">Toko Berkah Jaya</div>
+            <div class="tagline">Nota Sementara &middot; Belum Dibayar</div>
+          </div>
+
+          <div class="member-box">
+            <div class="search-row" style="margin-bottom:6px;">
+              <input id="memberSearch" placeholder="Cari member: nama / no HP" />
+              <button class="btn btn-outline btn-small" id="memberSearchBtn">Cari</button>
+            </div>
+            <div id="memberInfo" class="muted" style="font-size:12px;">Tanpa member (pelanggan umum)</div>
+          </div>
+
+          <div class="cart-items" id="cartItems">
+            <div class="empty-state">Keranjang masih kosong</div>
+          </div>
+
+          <div class="totals" id="totals"></div>
+
+          <div class="receipt-footer">
+            <div class="field">
+              <label>Metode Pembayaran</label>
+              <select id="paymentMethod">
+                <option value="CASH">Tunai (Cash)</option>
+                <option value="CARD">Kartu Debit/Kredit</option>
+                <option value="QRIS">QRIS</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="checkoutBtn">Bayar / Checkout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/pos.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "mini-pos-membership-loyalty",
+  "version": "1.0.0",
+  "description": "Mini POS System - Modul Membership & Loyalty (Proyek Akhir Capstone Extension)",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "npm run build && electron .",
+    "server": "npm run build && node dist/api/server.js",
+    "watch": "tsc -w -p tsconfig.json"
+  },
+  "author": "Mahasiswa POB",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.9",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.11.0",
+    "electron": "^30.0.0",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "express": "^4.19.2"
+  }
+}

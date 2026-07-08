@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Member - Toko Berkah Jaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="topbar">
+      <div class="brand">Toko Berkah Jaya <small>Mini POS</small></div>
+      <nav>
+        <a href="pos.html">Kasir</a>
+        <a href="customers.html" class="active">Member</a>
+        <a href="reports.html">Laporan</a>
+      </nav>
+      <div class="who" id="whoami"></div>
+    </div>
+
+    <div class="layout">
+      <div class="main-panel" style="max-width:900px;">
+        <h1 class="page-title">Manajemen Member</h1>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Daftar Member Baru</h3>
+          <div style="display:flex; gap:12px;">
+            <div class="field" style="flex:1;">
+              <label>Nama</label>
+              <input id="newName" placeholder="Nama lengkap (min. 3 karakter)" />
+            </div>
+            <div class="field" style="flex:1;">
+              <label>No. HP</label>
+              <input id="newPhone" placeholder="08xxxxxxxxxx (10-13 digit)" />
+            </div>
+            <div class="field" style="flex:1;">
+              <label>Email (opsional)</label>
+              <input id="newEmail" placeholder="nama@email.com" />
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:auto;" id="addBtn">Tambah Member</button>
+        </div>
+
+        <div class="card">
+          <div class="search-row">
+            <input id="searchInput" placeholder="Cari nama atau no HP..." />
+            <button class="btn btn-outline" id="searchBtn">Cari</button>
+            <button class="btn btn-outline" id="resetBtn">Semua</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>No. HP</th>
+                <th>Tier</th>
+                <th>Poin</th>
+                <th>Total Belanja</th>
+              </tr>
+            </thead>
+            <tbody id="customerRows"></tbody>
+          </table>
+        </div>
+
+        <div class="card" id="detailCard" style="display:none;">
+          <h3 style="margin-top:0;" id="detailTitle"></h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Metode</th>
+                <th>Subtotal</th>
+                <th>Diskon</th>
+                <th>Total</th>
+                <th>Poin</th>
+              </tr>
+            </thead>
+            <tbody id="historyRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/customers.js"></script>
+</body>
+</html>
