@@ -2,12 +2,7 @@ import { BaseModel } from "./BaseModel";
 import { ValidationError } from "../errors";
 import { TierName } from "./MembershipTier";
 
-/**
- * Customer - domain model baru (LO2): extends BaseModel dengan encapsulation
- * penuh (private field + getter + validasi di setter). Tier TIDAK bisa di-set
- * bebas dari luar (A.2) - hanya lewat method upgradeTier() yang dipanggil
- * LoyaltyService setelah pengecekan ambang.
- */
+
 export class Customer extends BaseModel {
   private _name: string;
   private _phone: string;
